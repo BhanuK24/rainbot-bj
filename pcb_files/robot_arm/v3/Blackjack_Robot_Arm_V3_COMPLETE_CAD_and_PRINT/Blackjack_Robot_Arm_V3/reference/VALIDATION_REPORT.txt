@@ -1,0 +1,22 @@
+BLACKJACK V3 GEOMETRY ONLY -- NO REAL-WORLD FIT TEST
+
+CAD solids validated by generator; 13 individual STEP and STL pieces.
+Mesh watertightness:
+  01_stable_base_and_hollow_pedestal.stl: True (faces=1692)
+  02_A_servo_mount_cap.stl: True (faces=1604)
+  03_yaw_turntable_for_stock_horn.stl: True (faces=1904)
+  04_B_servo_upright_screw_mount.stl: True (faces=1978)
+  04_B_servo_upright_with_peg_mount.stl: True (faces=2610)
+  05_rigid_rising_arm_for_stock_horn.stl: True (faces=1868)
+  06_C_servo_wrist_mount.stl: True (faces=2124)
+  07_fixed_claw_finger.stl: True (faces=988)
+  08_moving_claw_finger_for_stock_horn.stl: True (faces=1284)
+  09_PRINT_FIRST_servo_fit_coupon.stl: True (faces=664)
+  10_PRINT_FIRST_screw_size_gauge.stl: True (faces=10906)
+  11_stock_horn_alignment_test.stl: True (faces=1264)
+  12_optional_horn_spacer_1mm.stl: True (faces=632)
+  13_optional_horn_spacer_2mm.stl: True (faces=632)
+
+Intersections in home-position static printed part reference (mm3):
+[]
+These are geometric checks, not proof of printable mechanical compatibility.

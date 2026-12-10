@@ -1,0 +1,16 @@
+# Documentation
+images
+
+# Exports, Project settings
+.mtbLaunchConfigs
+.settings
+.vscode
+
+
+# Joystick: not connected, and its sources do not build yet
+source/app_hw/joystick.c
+source/app_hw/joystick.h
+source/app_hw/task_joystick.c
+source/app_hw/task_joystick.h
+source/app_hw/task_joystick_push.c
+source/app_hw/task_joystick_push.h

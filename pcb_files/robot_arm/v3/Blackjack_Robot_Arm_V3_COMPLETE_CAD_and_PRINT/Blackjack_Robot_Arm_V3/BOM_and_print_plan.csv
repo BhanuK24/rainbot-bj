@@ -1,0 +1,25 @@
+Item,Quantity,Source / printed model,Fastening / comment
+MG90S micro servo,3,From purchased six-pack,Exactly three used; three remain as spares
+Stock servo horn (double or cross),2,From six-pack,Base yaw and lifting arm pitch
+Stock servo horn (single or double),1,From six-pack,Moving claw finger
+Bundled short shaft retention screw,3,From six-pack,One per servo output spline
+Bundled long screw,6,From six-pack,2 per servo mounting ears
+Bundled long screw,6,From six-pack,2 per stock horn attached to 3D print
+Bundled long screw,2,From six-pack,Base cap to pedestal
+Bundled long screw,2,From six-pack,Upright foot to rotating disc
+Bundled long screw,1,From six-pack,Wrist ear to arm pilot
+Bundled long screw,1,From six-pack,Fixed claw finger to wrist
+01 stable base,1,01_stable_base_and_hollow_pedestal.stl,Print flat on base
+02 base servo cap,1,02_A_servo_mount_cap.stl,Flat; supports as slicer dictates
+03 yaw turntable,1,03_yaw_turntable_for_stock_horn.stl,Stock horn under disc
+04 tall upright,1,04_B_servo_upright_screw_mount.stl,Flat foot on bed
+05 rigid lifting arm,1,05_rigid_rising_arm_for_stock_horn.stl,Print flat with wrist locator pointing UP
+06 claw servo wrist,1,06_C_servo_wrist_mount.stl,Flat plate on bed; ear may require supports
+07 fixed jaw,1,07_fixed_claw_finger.stl,Side orientation; supports as needed
+08 moving jaw,1,08_moving_claw_finger_for_stock_horn.stl,Side orientation; likely supports at circular pad
+09 servo coupon,1,09_PRINT_FIRST_servo_fit_coupon.stl,PRINT FIRST; real body and ear fit
+10 screw gauge,1,10_PRINT_FIRST_screw_size_gauge.stl,PRINT FIRST; unknown true thread diameter
+11 stock horn test,1,11_stock_horn_alignment_test.stl,PRINT FIRST; horn hole spacing
+12 / 13 spacer,0-1,12_optional_horn_spacer_1mm.stl or 13_optional_horn_spacer_2mm.stl,Only after measured axial gap
+PLA,As estimated by slicer,Bambu X1C / X1E,Print with 3-4 walls and modest infill
+Extra purchased fasteners,0 target,Not included or verified,Buy/borrow only if tests expose a mismatch

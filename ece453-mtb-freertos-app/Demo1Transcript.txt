@@ -1,0 +1,466 @@
+INSTRUCTOR: This video
+is going to run you through the basic
+theory of operation for each one of the four staff
+reference designs for demo one. And so the hope is that by
+doing this as a video, as you're developing your own software,
+you can reference back to this video in case you're
+unsure of how your device is supposed to work. So the first design we're
+going to take a look at is for the DRV8251. And this is our brush
+DC motor driver. And in the simplified
+schematic-- and all of these
+images are going to come from the datasheet for
+this Texas Instruments part. And we'll see we've got
+the controller on the left. That's just the generic name
+for your microcontroller. And the two pins we see that
+drive or control this interface are just called IN1 and IN2. Now, those are going
+to be digital pins, so they will be signals that can
+vary between 0 and 3.3 volts. On the top, we see that the
+motor supply voltage can go anywhere from 4.5 to 48 volts. For the motors you're going to
+be using to verify your design, you'll be using 12 volts. And you'll connect
+that to your V user. That was the name that I'd given
+that voltage supply on the staff mezzanine board. And so in order to determine
+how to control this motor, the important information
+is actually in Table 8.4. And they give us a truth table
+here, where when 0 and 0-- so if we have logic 0 on both
+IN1 and IN2, it's in coast mode, meaning that the motor is not
+going to prevent the motor from spinning, but it's,
+eventually just-- the momentum of the motor
+coasts until it stops. And then, we look at the
+bottom here at 1 and 1. This is active break. We're going to resist the
+motor from moving forward at that point. And so then we've got these
+two in the middle that give us reverse and forward. And what we'll look at here is
+if we alternate the signals. So if we were to put
+IN1 as 0 and IN2 as 1, we're going to drive
+the motor in a direction at whatever the maximum rate
+at which that motor can spin. So if I just had two GPIO pins
+and I set 1 to 0 and 1 to 1, that motor is going to spin as
+fast as it can in one direction. If I flip which of IN1
+and IN1 have a 1 or a 0, the motor will run in reverse. And so what you need
+to do then in software is to go through and
+essentially control these IO pins to drive your
+motor either in forward or reverse. And then, on the
+next slide, we'll take a look at how we
+can actually control the speed of that motor. So as mentioned in
+the previous slide, we can control the
+direction of the motor by alternating which pin
+gets driven with a 1 or a 0. But the question of, how do we
+control the speed of that motor? And so we're going to use
+the concept of pulse width modulation, where we
+have a signal where we can set a duty cycle. And again, just a quick
+review of a duty cycle, the duty cycle just means, the
+lower the duty cycle the higher percentage of time that
+a pin is-- a square wave is going to be at logic 1
+and a higher percentage at 0. And as I increase
+that duty cycle, the relative percentage
+of time that signal outputs a logic 1 increases. So when we think about how the
+motor works, one of my signals is always stuck at logic 0. And then, the other
+signal is the signal that I pulse width modulate. And the higher the duty
+cycle, the faster the motor should move, just because
+I'm sending more energy or I'm enabling that
+motor more frequently. And so what you'll need to do to
+control the speed of your motor is just-- probably,
+I would recommend going through and using a
+command line interface, where you can do two things. You can set the
+direction of the motor, and then you set the
+speed of the motor in terms of a percentage. So if you went through
+and you said reverse 40, it would mean you're
+going to make sure that the two pins are configured
+where one of them is logic 0. And then, I'll pulse width,
+modulate the other pin with a 40% duty cycle. And what you'll see
+is the motor will run more slowly because
+there's a higher percentage of time in which
+the motor is actually just in coast mode. The biggest thing I would look
+at with these brushless DC motors, once you get
+below about, I would say, 40% duty cycle, the motor
+is not turned on enough to actually make
+the motor rotate. So the speed of the motor
+is not always linear with the duty cycle. But that's just to be expected. So if you notice that, it's
+nothing that you're doing wrong. That's just the way these
+brush DC motors work. So what you'll need to do now is
+use the example project that we had a task, one of
+our gatekeeper tasks for blinking an LED,
+you'll just want to modify that file to now
+control the two pins that drive our brushed DC motor driver. So the second design we'll look
+at is our stepper motor driver. And a stepper motor
+serves a different purpose than a brush DC motor. A brush DC motor, we just
+give it a duty cycle, and we want that motor
+to run as fast as it can. But we're not really worried
+about how many revolutions it's made or what position
+that stator is in of the motor. A stepper motor, we want
+more precise control. And so our control interface
+is a little different then. We've got, essentially, I'm
+going to say, two main pins that we're going to control,
+which are step and direction. And so the direction is similar,
+where we just toggle that value. Either a 1 sends it
+clockwise, and a 0 sends it counterclockwise. And then, the step
+is now a square wave. And for each pulse,
+meaning that each time we get a positive edge
+on the step, our motor is going to move
+one tooth position. So it gives us really
+fine-grained control of how that motor works. You'll see that there are
+a couple other control pins on your stepper
+motor driver, M0 and M1. And these just control
+different stepping modes. And so when you've
+got full step, it gives you the
+maximum amount of torque that the motor can give. But it's got less precision,
+meaning that how much the motor moves is a little more coarse. You can then go through the
+process of either turning it into a half step, meaning
+that I have now roughly half the torque, but I've
+got twice the precision, all the way down
+to an eighth step. So depending on what
+your application is, if you need really
+fine-grained control, you may go through and
+just use eighth stepping. If you want more torque,
+then you probably lean more towards full stepping. So in software, how do we
+control direction of the motor? Well, we just use
+the direction pin. And that's just a GPIO pin. So you'll need to go through,
+in your gatekeeper task, as you're initializing
+it, determine which pin you're
+using as the step and set it as an output pin. How do we control the
+speed of the motor? Unlike the brushed
+DC motor, where it was all the duty cycle
+set, how fast it moved, for the stepper
+motor, it's really the frequency at which I
+generate those positive edges or the steps themselves. It's not the duty cycle,
+meaning the duration in which the step is high. It's more, how often
+do those steps occur? So in this case, to get
+fine-grained control, I would probably go through
+and use just a generic timer, where I can delay for a bit. And then the next time
+the interrupt occurs, I'll generate that positive
+edge to make the motor work. Now, the rest of the way
+that this design works, if you're looking from
+this part of the datasheet, this is just all motor
+controls and coils. Again, your V motor
+here is probably roughly going to be 12
+volts when you hook this up to test it. You'll notice here, too, I
+think in the reference design, you have the option of
+how you wanted to control was it full-stepping
+or eighth-stepping. If you did not connect
+these to a GPIO pin, you need to have connected
+those either to a pull up or a pull down to hard code. Or we usually call them
+strapping resistors, to strap the value
+of the stepping mode. Now, if those two pins are
+connected to GPIO pins, you'll need to initialize
+those pins, as well. And then, you can
+choose what you would set those values
+to be, either a 1 or a 0. And you can dynamically change
+the stepping mode in that case. So same thing, you'll want to
+start out with that default, make a copy of that
+blink gatekeeper driver and initialize all of
+the hardware resources in the PSOC 6 that
+are necessary. And then, implement your command
+line interface to do things, like supporting direction,
+and maybe a step count. I want to step 1,000 times and
+then I'll stop would be how I would go through and
+control this one. So the next reference
+design we'll take a look at is our audio amplifier. And I'm going to start out
+more with some questions of, what peripheral device
+could you use to generate sound? And so in 353 and 315, the
+way that we generated sound was with a circuit like
+this, just a magnetic buzzer, where we would change the tone
+that we were generating simply by changing the frequency at
+which we would enable that N channel FET at the bottom. And so we had the ability
+to impact the tone. But how did we
+change the amplitude of this type of audio signal? And the answer is, we couldn't. The only thing that
+changed the audio signal that we were generating
+was simply the frequency. And we had no ability to
+change that amplitude. And so what we're going to use
+instead then is this TAS 5411. It's a Texas Instruments
+part, where we can actually go through and do two things. We use our DAC to
+generate an analog signal. And then this
+audio amplifier now allows us to not just generate
+the frequency that we want, but we also can change the
+amplitude of the signal, as well, by increasing the
+amplitude of the voltage that we put out on
+our DAC pin itself. Now, in the typical
+application example, it was a little more complicated
+than what we gave you. This is where we started
+with this design. This I2C interface, you're
+probably not going to use that. All of these other pins
+should be strapped, either fault's going to be
+an output, mute's an input. You probably don't
+want to mute it. And standby just puts
+it in low power mode. All of your control
+of the system is going to come
+through this IN P or the positive channel
+of our stereo amplifier. So in our design, we
+have the negative channel actually grounded. And so we just
+have a monosignal, is how we would say
+it, or a single input audio signal that we can
+go through and control. So knowing that we need to
+drive our audio amplifier with a voltage, we need to
+figure out how we would actually test generating sound coming out
+without having to record, say, a WAV file or play a WAV file
+to the DAC, which you could do. I think the easier
+way to do this is just to generate a sine wave,
+and you can do that by just creating a
+sine lookup table in C. And if you're not
+sure what that is, it's just an array of values,
+whereas, you step through it, it's the next value
+in the sine wave. And that will be the
+voltage that we will then output to the DAC pin. And so what you can do to adjust
+the amplitude then is you have a single lookup table, but say
+you want 1/2 or 1/4 quarter of the volume. You can just read the value
+out of the lookup table, and then divide it by
+2 or divide it by 4, and you can adjust that voltage
+that's being applied to the DAC pin itself. In calculating the frequency,
+again, the frequency of the sine wave and how you
+go through and generate it will impact the tone
+that's being generated. And so what you'll do is,
+based on the desired frequency, you'll just step through
+that lookup table with different
+increments of delay to generate the sine wave that
+will be generating your sound. So in terms of how do
+you initialize the DAC, this was the snippet that they
+gave from the documentation. It's really easy to go
+through and initialize. You just say, cyhal_dac_init,
+and you give it the DAC pin Now, on our
+device, it needs to be pin 9.6. That's the only
+pin we have that's DAC that will generate
+a voltage on the DAC. And so you go through, and
+to write a specific value, you just can say-- you
+use the object handle and write that value out. This value is what you're
+going to be reading out of that lookup table. And so you'll go through,
+and your code will obviously look a little different
+because you've now got a variable delay based on
+the frequency of the sine wave that you're trying to generate. But you'll just go through and
+say your lookup table is 1,024 points. You have a while
+loop that just says-- or a for loop that
+says, while i equals 0, i is less than 1,024 i++. You just index into
+that lookup table, grab the value out of
+your sine wave table, and then write it
+out to the DAC. And that should generate
+some sound for you. So from a command
+line interface, what I would suggest
+having is the ability to change a scaling factor. So you might say, sine wave
+100%, and then the frequency, maybe like 2 kilohertz. And then allow the user to
+make the sound either more quiet or louder by changing
+that second parameter, and then also
+changing the frequency so you can hear the
+tone change, as well. Our final reference
+design is going to be our time of flight sensor. This one's going to
+have more slides, just because, from a
+software perspective, there's a little
+bit more that you need to do to take care of it. But this is what your schematics
+should essentially look like. All of the controls
+of our interface are going to be
+based on I2C packets that we need to
+send back and forth. So the big question
+of how you write a device driver for one of
+these more complicated sensors is, where do we start? And so I started by looking at
+the datasheet for this part. And it just gave me a
+functional description. So our time of
+flight sensor is just a way to measure distance
+between where the sensor is at to something,
+some flat surface, that it's going to
+be able to measure. And then, it returns, and it
+measures the time of flight that of a sound
+signal is generated, and how long does it
+take for a response to bounce off of something. That is, essentially, the
+way that the sensor works. So what I ended up doing-- if
+you were to go through and look at the datasheet
+for this part, there are all kinds of registers that
+you could go through and read or write to. But the first thing
+I needed to do is just identify,
+how do I go through and identify this
+device on the I2C bus? So digging through
+the datasheet, I went through and just
+found this figure 10, where it tells me
+the I2C device is 52. Now, the big thing you
+have to look at is, are they telling you it's 52
+as an 8-bit address or a 7-bit address? And so you have to be conscious
+of this because our API expects you to give it a 7-bit address. And so we would need to
+go through and ignore this read-write bit because
+our we've got a cyhal I2C write and a read function that
+fills in this for us. So it wants the 7-bit address. So when we think about
+the 7-bit address, it actually starts right here. So our 7-bit address is going
+to be these top three digits. So it's going to be a 2. And then, it's going to
+be the lower four digits here, which would be a 9. So this is sometimes confusing. I see a lot of
+people go through, and they'll put 52 in there. And they're not actually
+communicating with the device. So make sure that you're aware
+that you need to identify the 7-bit addresses to use our
+PSOC 6 API to communicate with the device. The next thing I
+started to look at was just identifying what were
+the formats of the register reads and writes,
+not necessarily what a specific register does,
+but how do I actually-- how many bytes do I need to
+transmit in order to write to one of these registers? So we'll see in figure 11
+here, it's a 4-byte packet, meaning that I send
+the device address. And then they're
+calling it an index. But it's essentially all of
+the registers within this time of flight sensor are
+2-byte registers. So we need to send the upper
+byte of the register address followed by the lower byte. And then finally,
+we send the data. The data is only 8 bits. So all of our
+registers are 16 bits that contain 8 bits of data. So this would be, we
+would want a function that generically goes through
+and simply writes one of these registers. And we'll take a look
+at how we implemented that in a little bit. The read works in kind
+of the same way, where we need to go through, and we
+start with the write operation. We send out the upper
+8 bits of the address, followed by the lower 8 bits. Then, we have to issue a
+repeated start condition, where we give the subordinate
+address one more time. And now, the time of flight
+sensor will send back data. So we just have to look at
+structuring reading a register to follow this format. Now, the process for writing
+the driver itself, understanding what all of the registers do,
+I'm not going to lie to you, this part is pretty complicated. And if I gave this to you
+to complete on your own, just by reading
+the datasheet, it would take a really long time. And generally
+speaking, in industry, we don't go through as
+the OEM or the consumer of these integrated circuits
+that other companies make. We're not necessarily experts at
+exactly what this device does. What we typically want to do is
+find an already existing driver that they're willing
+to give to us, and we can modify
+to meet our needs. And so the rest of
+this presentation, I'm going to go through
+how that actually occurred. And so when I took a look at
+this time of flight sensor for the first time,
+it took a while to find a driver
+that would actually I found to work with this device. There were a lot of confusing
+documentation on which-- ST Micro had published
+all kinds of drivers for a whole family of
+these distant sensors. And not all of them were
+compatible with one another. And so it took me a while
+to go through and find this. And so what I came up with, I
+actually downloaded the driver. I got it to work. And so I'm going to walk
+you through the process of what I did and
+what you'll need to do to make this driver work. So I downloaded
+some source code. So all of these
+things over here, this VL53L3CK
+BareDriver was something I downloaded from ST Micro. It had some-- so Cube is the
+ID for ST Micro controllers. That wasn't super helpful. The documentation
+wasn't helpful. But this BareDrive
+directory is what I started to go through and look at. And it was intended-- the
+way that ST Micro architected their driver was they wanted
+to have a driver that worked with their microcontrollers,
+but then also, for the situation we have, where people that
+weren't using an ST Micro microcontroller could still
+use the driver, as well. So they went through,
+and they broke it down into a couple of
+different files. So they've got the core, which
+is this high level abstraction library that makes calls into
+a generic set of functions or API functions that will do
+things read register, write register, configure the distance
+sensor to set interrupts and those sorts of things. And then, they had
+platform-specific files. So the way that we
+typically, if you were going to write
+your own driver, is the very low level, meaning
+how do I specifically interface with the I2C
+interface on the PSOC goes into the
+platform-specific directory. And so if you were to
+change a microcontroller, the theory behind
+this is that you only want to have to change the
+files in the platform directory. And the rest of the
+core is essentially agnostic to the microcontroller
+that we're running on. And this is what
+we want to see is, what I would say, like
+a firmware developer in an embedded
+system, I don't want to have to understand
+what's in the core until I get this
+device up and working. And then maybe, I'll
+tweak register values. But from a very
+just bring the board or bring the device
+up and make it run, I want to just do this
+porting, is what it's called, in this platform directory. So there's two files
+that you're going to need to go through and modify. The first one is this
+platform user data. And we'll take a look at
+that on the next slide. And then, the other one
+is this platform file where we go through,
+and they gave us some stub functions for
+doing things like, how do you send data to the ITC? How do you read
+data from the ITC? How do you delay for a bit? And we'll take a look
+at that, as well. Now, this code you can download
+from the Git Labs public repository. And I'll link this
+next to the video, as well, just so
+you're aware of it. You can go through, and
+you can download this code. And you can start with
+what you're seeing here as a starting point. The last thing I'm going to say
+is, this last note here, there is a main.c that's supplied. But this main.c does not assume
+that FreeRTOS is running. And sometimes, this
+can run into issues because most of your projects
+already have FreeRTOS enabled. And the problem that
+it comes down to is, when we enable a PSOC 6
+project to support FreeRTOS, any of these serial
+communication that would happen outside
+of a FreeRTOS task are actually going to fail. Because until the scheduler
+is running in an active mode, all of those serial
+communication blocks are in a low power mode. So you can try to read or
+write from the I2C interface. But if it's not
+inside of a task, it's not going to function. So when you look at
+that main.c, realize that you're going to have
+to take the code that's in there to test your
+time of flight sensor and move that into
+a FreeRTOS task. So your system may just
+be one FreeRTOS task that starts up, and then
+has the body of that main.c. But it has to be in a FreeRTOS
+task in order for it to work. So the first file that
+you'll want to go through, and you'll need to
+make sure you've got these modifications put
+forth, is just this user data. And so really,
+this data structure is used so that we know how
+to initialize the hardware resources necessary
+to communicate with our time of flight sensors. So what I had to
+do, essentially, was go through and add these
+first four data parameters. So I needed to have
+the handle for the I2C. I needed to know
+the pin information for the clock and the data
+so I could initialize it. And then, same for
+the shutdown pin. It was just another GPIO pin. So what I'm doing
+with this handle here is just identifying
+all of the pins that are necessary that the
+initialization function needs to go through and
+take care of in order for our device to be
+initialized correctly. So make sure that
+you go into this file and that you've got this
+information added to this data structure. The second file that
+you'll need to modify then is the platform file. And so specifically,
+there's going to be five functions that
+you need to complete. The first one is just
+initializing the I2C interface and the IO pins. So inside this function, the
+only thing you need to do is run your I2C
+init to make sure that your object handle
+has been initialized with the correct pins
+for the I2C interface. And that shutdown pin is
+configured as a GPIO pin. And I'll let you
+figure out if it needs to be active
+high or active low. The next are two
+functions which allow us to read or write
+a multibyte packet to the time of flight sensor. So sometimes, the way that the
+higher level driver was written is that it may request
+a block of information. So they'll pass in the number
+of bytes that they want to read. You need to then
+take that information and code that into
+using your I2C cyhal-- or I should say cyhal I2C
+read and write function. So you'll fill out those two
+functions, relatively short. There were some delay functions
+that are necessary in here I would go through. And there's some cyhal
+system delay functions that can delay for
+microseconds and milliseconds. You'll fill that information
+into these five functions. So you might ask, how did
+I know how to do this? It took a while of reading
+through the documentation and just figuring
+out what functions I actually needed to implement. But by and large,
+this is the way that most commercially-supplied
+drivers work. They give you a BareDriver, . Where there's the
+platform-specific functions. And you just have
+to read through it, and they'll give you
+some comments on what that function is used for. And then, you just have
+to use your experience to go through and fill in what
+the body of those functions should be. Now, when I first started
+to write this driver earlier in the spring semester,
+I went through and I wanted to see if
+AI could do it for me. I spent probably a good
+day fighting with AI. And I could not get
+it to work because it didn't have enough
+of the knowledge of this particular part. And it wasn't very good
+at analyzing the datasheet to know what to do with it. And so in the end, I
+just had to go through and brute force
+my way through it, which is the more traditional
+way of writing these drivers. But as you gain the experience
+writing this type of driver, that's going to
+become much easier. So I'm just giving this
+to you more as a courtesy, because I've been through
+the process before, of identifying these five
+functions that you need to go through and complete.

@@ -1,0 +1,16 @@
+Removed Member From Class: ClassName=04-MCU Member=MH500
+Removed Member From Class: ClassName=04-MCU Member=MH501
+Removed Member From Class: ClassName=04-MCU Member=MH502
+Removed Member From Class: ClassName=04-MCU Member=MH503
+Add Pin To Net: Unknown Pin: Pin P1_Servos-1
+Add Pin To Net: Unknown Pin: Pin P1_Servos-2
+Add Pin To Net: Unknown Pin: Pin P1_Servos-3
+Add Pin To Net: Unknown Pin: Pin P2_UART-1
+Add Pin To Net: Unknown Pin: Pin P2_UART-2
+Add Pin To Net: Unknown Pin: Pin P2_UART-3
+Add Pin To Net: Unknown Pin: Pin P5_Audio-1
+Add Pin To Net: Unknown Pin: Pin P5_Audio-2
+Add Pin To Net: Unknown Pin: Pin P5_Audio-3
+Add Pin To Net: Unknown Pin: Pin P6_Power-1
+Add Pin To Net: Unknown Pin: Pin P6_Power-2
+Add Pin To Net: Unknown Pin: Pin P6_Power-3

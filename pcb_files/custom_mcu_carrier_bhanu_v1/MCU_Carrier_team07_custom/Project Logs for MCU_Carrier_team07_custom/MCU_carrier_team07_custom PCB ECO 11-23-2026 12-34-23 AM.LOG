@@ -1,0 +1,38 @@
+Added Pin To Net: NetName=V3P3 Pin=C1-1
+Added Pin To Net: NetName=GND Pin=C1-2
+Added Pin To Net: NetName=V3P3 Pin=C2-1
+Added Pin To Net: NetName=GND Pin=C2-2
+Added Pin To Net: NetName=GND Pin=D1-1
+Added Pin To Net: NetName=V3P3 Pin=R1-1
+Added Pin To Net: NetName=V3P3 Pin=TP1-1
+Added Pin To Net: NetName=GND Pin=TP2-1
+Added Pin To Net: NetName=PWM_1 Pin=TP3-1
+Added Pin To Net: NetName=PWM_2 Pin=TP4-1
+Added Pin To Net: NetName=PWM_3 Pin=TP5-1
+Added Pin To Net: NetName=DAC Pin=TP6-1
+Added Pin To Net: NetName=SCL Pin=TP7-1
+Added Pin To Net: NetName=SDA Pin=TP8-1
+Added Pin To Net: NetName=RX Pin=TP9-1
+Added Pin To Net: NetName=TX Pin=TP10-1
+Added Pin To Net: NetName=MOSI Pin=TP11-1
+Added Pin To Net: NetName=MISO Pin=TP12-1
+Added Pin To Net: NetName=SCK Pin=TP13-1
+Added Pin To Net: NetName=CS Pin=TP14-1
+Added Member To Class: ClassName=04-MCU Member=Component C1 100nF
+Added Member To Class: ClassName=04-MCU Member=Component C2 10uF
+Added Member To Class: ClassName=04-MCU Member=Component D1 GREEN_LED
+Added Member To Class: ClassName=04-MCU Member=Component R1 330R
+Added Member To Class: ClassName=04-MCU Member=Component TP1 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP2 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP3 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP4 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP5 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP6 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP7 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP8 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP9 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP10 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP11 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP12 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP13 TP_5019
+Added Member To Class: ClassName=04-MCU Member=Component TP14 TP_5019
