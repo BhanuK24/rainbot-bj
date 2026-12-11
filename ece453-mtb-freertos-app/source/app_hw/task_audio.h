@@ -59,7 +59,7 @@
 #define AUDIO_VOLUME_MAX_PCT 100u
 
 /* Loudness of 'audio win', 'lose' and 'tie', 0 - 100 */
-#define AUDIO_JINGLE_VOLUME_PCT 10u
+#define AUDIO_JINGLE_VOLUME_PCT 20u
 
 /******************************************************************************/
 /* Public API                                                                 */

@@ -17,7 +17,7 @@ typedef enum {
     LCD_CMD_CLEAR_SCREEN,
     LCD_CMD_DRAW_STRING,
     LCD_CMD_RESET,         /* re-init the panel, white background */
-    LCD_CMD_WIN_ANIM       /* flashes text on line 2; caller must redraw line 2 after */
+    LCD_CMD_WIN_ANIM       /* rainbow (or bg/black flash if bg set); flashes text on line 2; caller must redraw line 2 after */
 } lcd_command_t;
 
 typedef enum {

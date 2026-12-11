@@ -119,13 +119,15 @@ static const char *next_step(void)
 }
 
 /* Flash a banner over lines 2-3; the next lcd_show_info() redraws them. */
-static void lcd_banner(const char *text)
+static void lcd_banner_color(const char *text, uint16_t flash)
 {
-    lcd_msg_t msg = {.command = LCD_CMD_WIN_ANIM};
+    lcd_msg_t msg = {.command = LCD_CMD_WIN_ANIM, .bg = flash};
     if (xQueue_LCD == NULL) return;
     snprintf(msg.text, sizeof(msg.text), "%s", text);
     if (xQueueSendToBack(xQueue_LCD, &msg, 0) == pdPASS) shown[2][0] = shown[3][0] = '\0'; /* force redraw: banner spills into line 3 */
 }
+
+static void lcd_banner(const char *text) { lcd_banner_color(text, 0); }
 
 /* half_units: net payout in half units, or 0 for no payout text (test). */
 static void lcd_win_screen(int half_units)
@@ -549,7 +551,13 @@ static void blackjack_task(void *arg)
                 audio_play_jingle(AUDIO_CMD_WIN);
             }
             else if (game.payout_half_units < 0)
+            {
+                unsigned lost = (unsigned)-game.payout_half_units;
+                char text[LCD_MSG_MAX_LENGTH];
+                snprintf(text, sizeof(text), "*YOU LOSE -%u.%u*", lost / 2, lost % 2 * 5);
+                lcd_banner_color(text, LCD_COLOR_RED);
                 audio_play_jingle(AUDIO_CMD_LOSE);
+            }
             else
             {
                 lcd_banner("*PUSH - TIE*");

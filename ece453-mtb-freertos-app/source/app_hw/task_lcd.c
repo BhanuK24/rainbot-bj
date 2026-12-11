@@ -58,8 +58,10 @@ void task_lcd(void *pvParameters)
                      * bit-banged LCD takes ~1s+ for that). Caller redraws lines 2-3 after. */
                     static const uint16_t rainbow[] = {LCD_COLOR_RED, LCD_COLOR_ORANGE, 0x0400,
                                                        LCD_COLOR_BLUE2, LCD_COLOR_BLUE, LCD_COLOR_MAGENTA};
+                    /* bg set = flash between that color and black (loss) instead of the rainbow */
                     for (uint8_t i = 0; i < WIN_ANIM_FRAMES; ++i)
-                        lcd_console_draw_banner(lcd_msg.text, 2 * LCD_CONSOLE_LINE_HEIGHT, rainbow[i % 6]);
+                        lcd_console_draw_banner(lcd_msg.text, 2 * LCD_CONSOLE_LINE_HEIGHT,
+                                                lcd_msg.bg ? (i % 2 ? LCD_COLOR_BLACK : lcd_msg.bg) : rainbow[i % 6]);
                     break;
                 }
 
