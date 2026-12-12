@@ -1,0 +1,11 @@
+********************************
+* ECE453 Command Line Interface
+* Date: Sep 30 2026
+* Time: 19:40:11
+********************************
+-> [ERROR  ]    : Task_IMU         : IMU no answer at 0x6A (I2C 0x00AA2004)
+---- Sent utf8 encoded message: "imu_scan\r" ----
+imu_scan
+No I2C device answered (0x08 - 0x77)
+
+-> 

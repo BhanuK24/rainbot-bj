@@ -1,0 +1,15 @@
+{
+  "01_stable_base_and_hollow_pedestal": 113209.5,
+  "02_A_servo_mount_cap": 12026.8,
+  "03_yaw_turntable_for_stock_horn": 13321.7,
+  "04_B_servo_upright_screw_mount": 28419.4,
+  "05_rigid_rising_arm_for_stock_horn": 15841.9,
+  "06_C_servo_wrist_mount": 15667.0,
+  "07_fixed_claw_finger": 2851.5,
+  "08_moving_claw_finger_for_stock_horn": 4589.4,
+  "09_PRINT_FIRST_servo_fit_coupon": 6498.6,
+  "10_PRINT_FIRST_screw_size_gauge": 6350.5,
+  "11_stock_horn_alignment_test": 4934.8,
+  "12_optional_horn_spacer_1mm": 420.2,
+  "13_optional_horn_spacer_2mm": 840.4
+}

@@ -1,0 +1,13 @@
+6.4/6.5 - RX, TX
+
+10.0/10.1/10.2/10.3 - SPI
+
+9.0/9.1 - I2C
+
+9.6 - Audio Amp
+
+12.6/12.7/0.5 - PWM (Servos)
+
+P6.VDD - Power 3.3 V
+
+GND Pins

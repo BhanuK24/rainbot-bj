@@ -1,0 +1,32 @@
+/opt/pyvenv/lib/python3.13/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+01_stable_base_and_hollow_pedestal          vol=  113210 mm3  bbox=110.0 x 90.0 x 45.0
+02_A_servo_mount_cap                        vol=   12027 mm3  bbox=59.0 x 59.0 x 5.0
+03_yaw_turntable_for_stock_horn             vol=   13322 mm3  bbox=56.0 x 56.0 x 5.5
+04_B_servo_upright_screw_mount              vol=   28419 mm3  bbox=53.0 x 42.0 x 71.5
+05_rigid_rising_arm_for_stock_horn          vol=   15842 mm3  bbox=121.5 x 39.5 x 8.1
+06_C_servo_wrist_mount                      vol=   15667 mm3  bbox=81.0 x 43.0 x 27.3
+07_fixed_claw_finger                        vol=    2852 mm3  bbox=15.0 x 41.2 x 15.0
+08_moving_claw_finger_for_stock_horn        vol=    4589 mm3  bbox=48.0 x 39.0 x 25.0
+09_PRINT_FIRST_servo_fit_coupon             vol=    6499 mm3  bbox=49.0 x 32.0 x 5.2
+10_PRINT_FIRST_screw_size_gauge             vol=    6350 mm3  bbox=68.0 x 19.0 x 5.5
+11_stock_horn_alignment_test                vol=    4935 mm3  bbox=36.0 x 36.0 x 5.0
+12_optional_horn_spacer_1mm                 vol=     420 mm3  bbox=24.0 x 24.0 x 1.0
+13_optional_horn_spacer_2mm                 vol=     840 mm3  bbox=24.0 x 24.0 x 2.0
+COMPLETE: 13 STEP files, 13 STL files, 2 assemblies.
+Printed body intersections: []
+01_stable_base_and_hollow_pedestal.stl watertight: True faces: 1692
+02_A_servo_mount_cap.stl watertight: True faces: 1604
+03_yaw_turntable_for_stock_horn.stl watertight: True faces: 1904
+04_B_servo_upright_screw_mount.stl watertight: True faces: 1978
+04_B_servo_upright_with_peg_mount.stl watertight: True faces: 2610
+05_rigid_rising_arm_for_stock_horn.stl watertight: True faces: 1868
+06_C_servo_wrist_mount.stl watertight: True faces: 2124
+07_fixed_claw_finger.stl watertight: True faces: 988
+08_moving_claw_finger_for_stock_horn.stl watertight: True faces: 1284
+09_PRINT_FIRST_servo_fit_coupon.stl watertight: True faces: 664
+10_PRINT_FIRST_screw_size_gauge.stl watertight: True faces: 10906
+11_stock_horn_alignment_test.stl watertight: True faces: 1264
+12_optional_horn_spacer_1mm.stl watertight: True faces: 632
+13_optional_horn_spacer_2mm.stl watertight: True faces: 632
+Rendered PNG previews.
